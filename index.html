@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Digital Invitation Card with Wax Seal &amp; RSVP – Free HTML Template</title>
+<meta name="description" content="An elegant online invitation: tap the wax seal to open the envelope and see your invitation, details, a short letter and RSVP buttons. Free HTML template for a date, birthday, proposal or party.">
+<meta name="keywords" content="digital invitation, online invitation card, date invitation, wax seal envelope, rsvp page, romantic invitation, birthday invitation website, html template">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ziadelhabashy.github.io/invitation-card-template/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Digital Invitation Card with Wax Seal &amp; RSVP – Free HTML Template">
+<meta property="og:description" content="An elegant online invitation: tap the wax seal to open the envelope and see your invitation, details, a short letter and RSVP buttons. Free HTML template for a date, birthday, proposal or party.">
+<meta property="og:url" content="https://ziadelhabashy.github.io/invitation-card-template/">
+<meta property="og:image" content="https://ziadelhabashy.github.io/invitation-card-template/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Digital Invitation Card with Wax Seal &amp; RSVP – Free HTML Template">
+<meta name="twitter:description" content="An elegant online invitation: tap the wax seal to open the envelope and see your invitation, details, a short letter and RSVP buttons. Free HTML template for a date, birthday, proposal or party.">
+<meta name="twitter:image" content="https://ziadelhabashy.github.io/invitation-card-template/preview.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Digital Invitation Card with Wax Seal & RSVP \u2013 Free HTML Template", "description": "An elegant online invitation: tap the wax seal to open the envelope and see your invitation, details, a short letter and RSVP buttons. Free HTML template for a date, birthday, proposal or party.", "url": "https://ziadelhabashy.github.io/invitation-card-template/", "image": "https://ziadelhabashy.github.io/invitation-card-template/preview.png", "keywords": "digital invitation, online invitation card, date invitation, wax seal envelope, rsvp page, romantic invitation, birthday invitation website, html template", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Ziad El-Habashy", "url": "https://github.com/ziadelhabashy"}}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EFD9DC;
+    --bg-deep: #E4C3C8;
+    --paper: #FBF3F2;
+    --envelope: #7A2638;
+    --envelope-shade: #5E1B2A;
+    --ink: #4A1422;
+    --ink-soft: #7D4E58;
+    --sage: #7F9174;
+    --gold: #B8925A;
+    --seal: #9E2B3F;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1E1216;
+      --bg-deep: #160C10;
+      --paper: #F6ECEB;
+      --envelope: #6B1F30;
+      --envelope-shade: #4D1522;
+      --ink: #4A1422;
+      --ink-soft: #7D4E58;
+      --sage: #7F9174;
+      --gold: #C9A46A;
+      --seal: #A8324A;
+      color-scheme: dark;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: radial-gradient(ellipse at 50% 30%, var(--bg) 0%, var(--bg-deep) 100%);
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+    font-size: 1.15rem;
+    line-height: 1.65;
+    min-height: 100%;
+    padding: env(safe-area-inset-top, 0px) 1.25rem env(safe-area-inset-bottom, 0px);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- Envelope stage ---------- */
+  .stage {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 2rem 0;
+  }
+  .stage[hidden] { display: none; }
+
+  .envelope-wrap { text-align: center; }
+
+  .to-line {
+    font-family: "Pinyon Script", cursive;
+    font-size: clamp(2.4rem, 9vw, 3.4rem);
+    color: var(--envelope);
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+  }
+  @media (prefers-color-scheme: dark) { .to-line { color: #E9C9CF; } }
+
+  .envelope {
+    position: relative;
+    width: min(86vw, 380px);
+    aspect-ratio: 3 / 2;
+    background: var(--envelope);
+    border-radius: 6px;
+    box-shadow: 0 24px 50px -20px rgba(60, 10, 25, .55);
+    cursor: pointer;
+    border: none;
+    display: block;
+    margin: 0 auto;
+    perspective: 1200px;
+  }
+  .envelope:focus-visible { outline: 3px solid var(--gold); outline-offset: 6px; }
+
+  /* side and bottom folds */
+  .envelope::before {
+    content: "";
+    position: absolute; inset: 0;
+    border-radius: 6px;
+    background:
+      linear-gradient(to top right, var(--envelope-shade) 49.6%, transparent 50%) left bottom / 50% 100% no-repeat,
+      linear-gradient(to top left, var(--envelope-shade) 49.6%, transparent 50%) right bottom / 50% 100% no-repeat;
+    opacity: .55;
+    z-index: 3;
+  }
+
+  .flap {
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 62%;
+    background: var(--envelope-shade);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    transition: transform .8s cubic-bezier(.6,.05,.3,1);
+    z-index: 4;
+  }
+
+  .seal {
+    position: absolute;
+    left: 50%; top: 62%;
+    width: 64px; height: 64px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #C9475D, var(--seal) 55%, #6E1726);
+    box-shadow: 0 3px 8px rgba(0,0,0,.35), inset 0 -3px 6px rgba(0,0,0,.25);
+    display: grid; place-items: center;
+    z-index: 5;
+    transition: transform .5s ease, opacity .5s ease;
+  }
+  .seal::after {
+    content: "";
+    position: absolute; inset: 7px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(255, 220, 220, .35);
+  }
+  .seal span {
+    font-family: "Pinyon Script", cursive;
+    font-size: 2.1rem;
+    color: #F3D3D8;
+    text-shadow: 0 1px 0 rgba(0,0,0,.3);
+    line-height: 1;
+    margin-top: 4px;
+  }
+
+  .letter-peek {
+    position: absolute;
+    left: 7%; right: 7%; bottom: 8%;
+    height: 80%;
+    background: var(--paper);
+    border-radius: 3px;
+    z-index: 2;
+    transition: transform .9s cubic-bezier(.3,.7,.2,1) .45s;
+  }
+
+  .envelope.opening .seal { transform: translate(-50%, -50%) scale(1.25); opacity: 0; }
+  .envelope.opening .flap { transform: rotateX(180deg); z-index: 1; }
+  .envelope.opening .letter-peek { transform: translateY(-55%); }
+
+  .hint {
+    margin-top: 1.5rem;
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 1rem;
+  }
+  @media (prefers-color-scheme: dark) { .hint { color: #C9A9B0; } }
+
+  /* ---------- The card ---------- */
+  .card-stage {
+    min-height: 100vh;
+    padding: 3rem 0 4rem;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .card-stage[hidden] { display: none; }
+
+  .card {
+    position: relative;
+    width: min(100%, 520px);
+    background: var(--paper);
+    color: var(--ink);
+    padding: 3.25rem 2rem 3rem;
+    text-align: center;
+    border-radius: 4px;
+    box-shadow: 0 30px 60px -30px rgba(60, 10, 25, .5);
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  .card.shown { opacity: 1; transform: none; }
+
+  .card::before {
+    content: "";
+    position: absolute; inset: 12px;
+    border: 1px solid var(--gold);
+    border-radius: 2px;
+    pointer-events: none;
+    opacity: .7;
+  }
+
+  .sprig { width: 120px; height: auto; display: block; margin: 0 auto 1rem; }
+
+  .lead {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+  }
+
+  .name {
+    font-family: "Pinyon Script", cursive;
+    font-weight: 400;
+    font-size: clamp(3.6rem, 16vw, 5.2rem);
+    line-height: 1;
+    margin: .4rem 0 .6rem;
+    color: var(--envelope);
+  }
+
+  .invite {
+    max-width: 30ch;
+    margin: 0 auto;
+    font-size: 1.2rem;
+  }
+
+  .details {
+    margin: 2.25rem auto;
+    display: grid;
+    gap: 1.1rem;
+    max-width: 26rem;
+  }
+  .details div { display: grid; gap: .1rem; }
+  .details dt {
+    font-family: "Pinyon Script", cursive;
+    font-size: 1.7rem;
+    color: var(--sage);
+    line-height: 1.1;
+  }
+  .details dd { font-size: 1.1rem; }
+
+  .rule {
+    width: 56px; height: 1px;
+    background: var(--gold);
+    margin: 2rem auto;
+    border: 0;
+  }
+
+  .letter {
+    text-align: left;
+    max-width: 34ch;
+    margin: 0 auto;
+    font-size: 1.15rem;
+    line-height: 1.8;
+  }
+  .letter p + p { margin-top: 1rem; }
+
+  .signature {
+    font-family: "Pinyon Script", cursive;
+    font-size: 2.4rem;
+    color: var(--envelope);
+    margin-top: .1rem;
+    line-height: 1.2;
+  }
+  .closing { font-style: italic; color: var(--ink-soft); margin-top: 1.75rem; }
+
+  .rsvp {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: .75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .rsvp button {
+    font: inherit;
+    font-size: 1.05rem;
+    padding: .7rem 1.4rem;
+    border-radius: 999px;
+    border: 1px solid var(--envelope);
+    background: transparent;
+    color: var(--envelope);
+    cursor: pointer;
+    transition: background .2s, color .2s;
+  }
+  .rsvp button.yes { background: var(--envelope); color: #FBEFF1; }
+  .rsvp button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .rsvp-question { margin-top: 2.5rem; font-style: italic; color: var(--ink-soft); }
+  .rsvp-answer {
+    margin-top: 1.25rem;
+    font-family: "Pinyon Script", cursive;
+    font-size: 2rem;
+    color: var(--envelope);
+    min-height: 2.5rem;
+  }
+
+  /* ---------- Petals ---------- */
+  .petals { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 20; }
+  .petal {
+    position: absolute;
+    top: -40px;
+    width: 14px; height: 18px;
+    background: #D98B98;
+    border-radius: 80% 0 80% 0;
+    opacity: .85;
+    animation: fall linear forwards;
+  }
+  @keyframes fall {
+    to { transform: translate(var(--drift), 110vh) rotate(var(--spin)); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .petals { display: none; }
+  }
+
+  @media (max-width: 420px) {
+    .card { padding: 2.75rem 1.4rem 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Envelope -->
+  <main class="stage" id="envelopeStage">
+    <div class="envelope-wrap">
+      <p class="to-line">{{ENVELOPE_LINE}}</p>
+      <button class="envelope" id="envelope" aria-label="Open the letter">
+        <span class="flap"></span>
+        <span class="letter-peek"></span>
+        <span class="seal" aria-hidden="true"><span>{{INITIAL}}</span></span>
+      </button>
+      <p class="hint">{{ENVELOPE_HINT}}</p>
+    </div>
+  </main>
+
+  <!-- Card -->
+  <main class="card-stage" id="cardStage" hidden>
+    <article class="card" id="card">
+      <svg class="sprig" viewBox="0 0 120 40" aria-hidden="true">
+        <g fill="none" stroke="#7F9174" stroke-width="1.2" stroke-linecap="round">
+          <path d="M10 30 C40 18, 80 18, 110 30"/>
+          <path d="M30 24 c-4 -8 -2 -14 4 -16 c2 6 0 12 -4 16z" fill="#7F9174" fill-opacity=".25"/>
+          <path d="M48 21 c-2 -8 2 -13 8 -14 c0 7 -3 11 -8 14z" fill="#7F9174" fill-opacity=".25"/>
+          <path d="M72 21 c2 -8 -2 -13 -8 -14 c0 7 3 11 8 14z" fill="#7F9174" fill-opacity=".25"/>
+          <path d="M90 24 c4 -8 2 -14 -4 -16 c-2 6 0 12 4 16z" fill="#7F9174" fill-opacity=".25"/>
+        </g>
+        <circle cx="60" cy="20" r="4" fill="#D98B98"/>
+      </svg>
+
+      <p class="lead">{{LEAD}}</p>
+      <h1 class="name">{{RECIPIENT}}</h1>
+      <p class="invite">{{INVITE}}</p>
+
+      <dl class="details" id="details"></dl>
+
+      <hr class="rule">
+
+      <div class="letter" data-lines="LETTER"></div>
+
+      <p class="closing">{{CLOSING}}</p>
+      <p class="signature">{{SENDER}}</p>
+
+      <p class="rsvp-question">{{RSVP_QUESTION}}</p>
+      <div class="rsvp">
+        <button class="yes" data-answer="{{BUTTON_1_REPLY}}">{{BUTTON_1}}</button>
+        <button data-answer="{{BUTTON_2_REPLY}}">{{BUTTON_2}}</button>
+      </div>
+      <p class="rsvp-answer" id="answer" aria-live="polite"></p>
+    </article>
+  </main>
+
+  <div class="petals" id="petals" aria-hidden="true"></div>
+
+<script>
+  // ============ EDIT THIS: everything personal is here ============
+  const CONFIG = {
+    RECIPIENT: 'Her Name',          // shown big on the card
+    SENDER: 'Your Name',            // your signature
+    INITIAL: '',                    // letter on the wax seal (empty = first letter of RECIPIENT, or a heart while the name is still a placeholder)
+
+    PAGE_TITLE: 'For {{RECIPIENT}}',
+    ENVELOPE_LINE: 'For {{RECIPIENT}}',
+    ENVELOPE_HINT: 'Tap the seal to open',
+
+    LEAD: '[Small line above the name]',
+    INVITE: '[Your invitation sentence]',
+    DETAILS: [
+      ['When', '[When]'],
+      ['Where', '[Where]'],
+      ['Dress code', '[Dress code]'],
+      ['Occasion', '[Occasion]']
+    ],
+    LETTER: [
+      '{{RECIPIENT}},',
+      '[First paragraph of your letter]',
+      '[Second paragraph]',
+      '[Last line]'
+    ],
+    CLOSING: '[Closing, e.g. Yours, always]',
+
+    RSVP_QUESTION: 'Kindly reply',
+    BUTTON_1: '[Button 1]',
+    BUTTON_1_REPLY: '[Reply after button 1]',
+    BUTTON_2: '[Button 2]',
+    BUTTON_2_REPLY: '[Reply after button 2]',
+
+    NTFY_TOPIC: ''                  // optional: your ntfy topic for phone notifications
+  };
+
+  // ---------- Fills the page from CONFIG (no need to edit below) ----------
+  CONFIG.INITIAL = CONFIG.INITIAL || (/^\s*(her|his|their|your)\s+name\s*$/i.test(CONFIG.RECIPIENT || '') ? '♥' : String(CONFIG.RECIPIENT || '').trim().charAt(0) || '♥');
+  function tpl(s, depth) {
+    depth = depth || 0;
+    return String(s).replace(/\{\{(\w+)\}\}/g, (m, k) =>
+      k in CONFIG ? (depth < 3 ? tpl(CONFIG[k], depth + 1) : String(CONFIG[k])) : m);
+  }
+  (function fill() {
+    if (!/^\s*(her|his|their|your)\s+name\s*$/i.test(CONFIG.RECIPIENT || '')) document.title = tpl(CONFIG.PAGE_TITLE);
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(n => { if (n.nodeValue.includes('{{')) n.nodeValue = tpl(n.nodeValue); });
+    document.querySelectorAll('*').forEach(el => [...el.attributes].forEach(a => {
+      if (a.value.includes('{{')) a.value = tpl(a.value);
+    }));
+    document.querySelectorAll('[data-lines]').forEach(el => {
+      el.textContent = '';
+      (CONFIG[el.dataset.lines] || []).forEach(t => {
+        const p = document.createElement('p');
+        p.textContent = tpl(t);
+        el.appendChild(p);
+      });
+    });
+  })();
+  function notify(msg) {
+    if (!CONFIG.NTFY_TOPIC) return;
+    fetch('https://ntfy.sh/' + CONFIG.NTFY_TOPIC, { method: 'POST', body: msg, keepalive: true }).catch(() => {});
+  }
+  const envelope = document.getElementById('envelope');
+  const envStage = document.getElementById('envelopeStage');
+  const cardStage = document.getElementById('cardStage');
+  const card = document.getElementById('card');
+  const petals = document.getElementById('petals');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+
+  function rainPetals(count) {
+    if (reduced) return;
+    const colors = ['#D98B98', '#E7A9B3', '#C76C7D', '#F1C6CD'];
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('span');
+      p.className = 'petal';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.background = colors[i % colors.length];
+      p.style.setProperty('--drift', (Math.random() * 160 - 80) + 'px');
+      p.style.setProperty('--spin', (Math.random() * 720 - 360) + 'deg');
+      p.style.animationDuration = (4 + Math.random() * 4) + 's';
+      p.style.animationDelay = (Math.random() * 2.5) + 's';
+      const s = 0.6 + Math.random() * 0.8;
+      p.style.width = 14 * s + 'px';
+      p.style.height = 18 * s + 'px';
+      petals.appendChild(p);
+      p.addEventListener('animationend', () => p.remove());
+    }
+  }
+
+  envelope.addEventListener('click', () => {
+    if (envelope.classList.contains('opening')) return;
+    envelope.classList.add('opening');
+    notify('💌 ' + CONFIG.RECIPIENT + ' opened the card');
+    setTimeout(() => {
+      envStage.hidden = true;
+      cardStage.hidden = false;
+      window.scrollTo(0, 0);
+      requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add('shown')));
+      rainPetals(40);
+    }, reduced ? 0 : 1500);
+  });
+
+  // Build the details list
+  const dl = document.getElementById('details');
+  (CONFIG.DETAILS || []).forEach(([label, value]) => {
+    const row = document.createElement('div');
+    const dt = document.createElement('dt'); dt.textContent = tpl(label);
+    const dd = document.createElement('dd'); dd.textContent = tpl(value);
+    row.append(dt, dd); dl.appendChild(row);
+  });
+
+  const answer = document.getElementById('answer');
+  document.querySelectorAll('.rsvp button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      answer.textContent = btn.dataset.answer;
+      notify('❤️ ' + CONFIG.RECIPIENT + ' pressed: "' + btn.textContent.trim() + '"');
+      if (btn.classList.contains('yes')) rainPetals(25);
+    });
+  });
+</script>
+</body>
+</html>
